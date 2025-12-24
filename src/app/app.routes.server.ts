@@ -7,7 +7,11 @@ export const serverRoutes: ServerRoute[] = [
   },
   {
     path: 'product/:id',
-    renderMode: RenderMode.Prerender
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => {
+      // Generate prerender params for all 12 products
+      return Array.from({ length: 12 }, (_, i) => ({ id: String(i + 1) }));
+    }
   },
   {
     path: 'cart',

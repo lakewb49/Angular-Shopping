@@ -18,6 +18,13 @@ interface CheckoutForm {
   cvv: string;
 }
 
+interface ShippingMethod {
+  id: string;
+  name: string;
+  price: number;
+  days: string;
+}
+
 @Component({
   selector: 'app-checkout',
   standalone: true,
@@ -48,21 +55,36 @@ export class CheckoutComponent {
     cvv: ''
   });
 
-  shippingMethods = [
+  selectedShipping = signal('standard');
+
+  shippingMethods: ShippingMethod[] = [
     { id: 'standard', name: 'Standard Shipping', price: 0, days: '5-7' },
     { id: 'express', name: 'Express Shipping', price: 15, days: '2-3' },
     { id: 'overnight', name: 'Overnight Shipping', price: 50, days: '1' }
   ];
 
-  selectedShipping = signal('standard');
-
   getTax(): number {
     return this.cartService.cartTotal() * 0.1;
   }
 
+  getShippingMethodDisplay(): string {
+    const id = this.selectedShipping();
+    for (const method of this.shippingMethods) {
+      if (method.id === id) {
+        return `${method.name} (${method.days} days)`;
+      }
+    }
+    return 'Standard Shipping (5-7 days)';
+  }
+
   getShippingCost(): number {
-    const method = this.shippingMethods.find(m => m.id === this.selectedShipping());
-    return method?.price || 0;
+    const id = this.selectedShipping();
+    for (const method of this.shippingMethods) {
+      if (method.id === id) {
+        return method.price;
+      }
+    }
+    return 0;
   }
 
   getTotal(): number {
@@ -92,7 +114,15 @@ export class CheckoutComponent {
     );
   }
 
-  updateFormField(field: keyof CheckoutForm, value: string): void {
+  updateFormField(field: keyof CheckoutForm, event: Event | string): void {
+    let value: string;
+    
+    if (typeof event === 'string') {
+      value = event;
+    } else {
+      value = (event.target as HTMLInputElement).value;
+    }
+    
     this.form.update(current => ({
       ...current,
       [field]: value
@@ -156,5 +186,23 @@ export class CheckoutComponent {
       return cleaned.slice(0, 2) + '/' + cleaned.slice(2, 4);
     }
     return cleaned;
+  }
+
+  onCardNumberChange(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    const formatted = this.formatCardNumber(value);
+    this.updateFormField('cardNumber', formatted);
+  }
+
+  onExpiryDateChange(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    const formatted = this.formatExpiryDate(value);
+    this.updateFormField('expiryDate', formatted);
+  }
+
+  onCVVChange(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    const cleaned = value.replace(/\D/g, '').slice(0, 3);
+    this.updateFormField('cvv', cleaned);
   }
 }
