@@ -1,0 +1,414 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Back Button -->
+  <a
+    href="javascript:history.back()"
+    class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6 font-medium"
+  >
+    ← Back
+  </a>
+
+  <h1 class="text-4xl font-bold text-slate-900 mb-8">Checkout</h1>
+
+  <!-- Checkout Steps -->
+  <div class="mb-8">
+    <div class="flex items-center justify-between">
+      <!-- Step 1: Shipping -->
+      <div class="flex flex-col items-center">
+        <div
+          [ngClass]="[
+            'w-10 h-10 rounded-full flex items-center justify-center font-bold text-white mb-2',
+            currentStep() === 'shipping' || currentStep() === 'payment' || currentStep() === 'confirmation'
+              ? 'bg-blue-600'
+              : 'bg-slate-300'
+          ]"
+        >
+          ✓
+        </div>
+        <span class="text-sm font-semibold text-slate-900">Shipping</span>
+      </div>
+
+      <div class="flex-1 h-1 mx-4 mb-8" [ngClass]="currentStep() !== 'shipping' ? 'bg-blue-600' : 'bg-slate-300'"></div>
+
+      <!-- Step 2: Payment -->
+      <div class="flex flex-col items-center">
+        <div
+          [ngClass]="[
+            'w-10 h-10 rounded-full flex items-center justify-center font-bold text-white mb-2',
+            currentStep() === 'payment' || currentStep() === 'confirmation' ? 'bg-blue-600' : 'bg-slate-300'
+          ]"
+        >
+          {{ currentStep() === 'confirmation' ? '✓' : '2' }}
+        </div>
+        <span class="text-sm font-semibold text-slate-900">Payment</span>
+      </div>
+
+      <div class="flex-1 h-1 mx-4 mb-8" [ngClass]="currentStep() === 'confirmation' ? 'bg-blue-600' : 'bg-slate-300'"></div>
+
+      <!-- Step 3: Confirmation -->
+      <div class="flex flex-col items-center">
+        <div
+          [ngClass]="[
+            'w-10 h-10 rounded-full flex items-center justify-center font-bold text-white mb-2',
+            currentStep() === 'confirmation' ? 'bg-green-600' : 'bg-slate-300'
+          ]"
+        >
+          {{ currentStep() === 'confirmation' ? '✓' : '3' }}
+        </div>
+        <span class="text-sm font-semibold text-slate-900">Confirmation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Main Content -->
+    <div class="lg:col-span-2">
+      <!-- STEP 1: SHIPPING -->
+      @if (currentStep() === 'shipping') {
+        <div class="bg-white rounded-lg shadow-md p-8">
+          <h2 class="text-2xl font-bold text-slate-900 mb-6">Shipping Address</h2>
+
+          <div class="space-y-4">
+            <!-- Name Fields -->
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">First Name</label>
+                <input
+                  type="text"
+                  [value]="form().firstName"
+                  (input)="updateFormField('firstName', ($event.target as HTMLInputElement).value)"
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="John"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Last Name</label>
+                <input
+                  type="text"
+                  [value]="form().lastName"
+                  (input)="updateFormField('lastName', ($event.target as HTMLInputElement).value)"
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Doe"
+                />
+              </div>
+            </div>
+
+            <!-- Email & Phone -->
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Email</label>
+                <input
+                  type="email"
+                  [value]="form().email"
+                  (input)="updateFormField('email', ($event.target as HTMLInputElement).value)"
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="john@example.com"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Phone</label>
+                <input
+                  type="tel"
+                  [value]="form().phone"
+                  (input)="updateFormField('phone', ($event.target as HTMLInputElement).value)"
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="+1 (555) 000-0000"
+                />
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">Street Address</label>
+              <input
+                type="text"
+                [value]="form().address"
+                (input)="updateFormField('address', ($event.target as HTMLInputElement).value)"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="123 Main St"
+              />
+            </div>
+
+            <!-- City, State, Zip -->
+            <div class="grid grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">City</label>
+                <input
+                  type="text"
+                  [value]="form().city"
+                  (input)="updateFormField('city', ($event.target as HTMLInputElement).value)"
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="New York"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">State</label>
+                <input
+                  type="text"
+                  [value]="form().state"
+                  (input)="updateFormField('state', ($event.target as HTMLInputElement).value)"
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="NY"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">ZIP Code</label>
+                <input
+                  type="text"
+                  [value]="form().zipCode"
+                  (input)="updateFormField('zipCode', ($event.target as HTMLInputElement).value)"
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="10001"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping Methods -->
+          <div class="mt-8 pt-8 border-t border-slate-200">
+            <h3 class="text-xl font-bold text-slate-900 mb-4">Shipping Method</h3>
+            <div class="space-y-3">
+              @for (method of shippingMethods; track method.id) {
+                <label class="flex items-center p-4 border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-50">
+                  <input
+                    type="radio"
+                    [value]="method.id"
+                    [checked]="selectedShipping() === method.id"
+                    (change)="selectedShipping.set(method.id)"
+                    class="w-4 h-4"
+                  />
+                  <div class="ml-4 flex-1">
+                    <p class="font-semibold text-slate-900">{{ method.name }}</p>
+                    <p class="text-sm text-slate-600">Delivery in {{ method.days }} business days</p>
+                  </div>
+                  <p class="font-bold text-slate-900">
+                    {{ method.price === 0 ? 'FREE' : '$' + method.price }}
+                  </p>
+                </label>
+              }
+            </div>
+          </div>
+
+          <!-- Next Button -->
+          <button
+            (click)="proceedToPayment()"
+            [disabled]="!isShippingValid()"
+            class="w-full mt-8 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-bold transition disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Continue to Payment
+          </button>
+        </div>
+      }
+
+      <!-- STEP 2: PAYMENT -->
+      @if (currentStep() === 'payment') {
+        <div class="bg-white rounded-lg shadow-md p-8">
+          <h2 class="text-2xl font-bold text-slate-900 mb-6">Payment Information</h2>
+
+          <div class="space-y-4">
+            <!-- Card Number -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">Card Number</label>
+              <input
+                type="text"
+                [value]="form().cardNumber"
+                (input)="updateFormField('cardNumber', formatCardNumber(($event.target as HTMLInputElement).value))"
+                maxlength="19"
+                class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+                placeholder="1234 5678 9012 3456"
+              />
+            </div>
+
+            <!-- Expiry & CVV -->
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Expiry Date</label>
+                <input
+                  type="text"
+                  [value]="form().expiryDate"
+                  (input)="updateFormField('expiryDate', formatExpiryDate(($event.target as HTMLInputElement).value))"
+                  maxlength="5"
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+                  placeholder="MM/YY"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">CVV</label>
+                <input
+                  type="text"
+                  [value]="form().cvv"
+                  (input)="updateFormField('cvv', ($event.target as HTMLInputElement).value.replace(/\D/g, '').slice(0, 3))"
+                  maxlength="3"
+                  class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+                  placeholder="123"
+                />
+              </div>
+            </div>
+
+            <!-- Billing Address Same as Shipping -->
+            <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" checked class="w-4 h-4" />
+                <span class="text-sm font-semibold text-slate-700">Billing address same as shipping</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex gap-4 mt-8">
+            <button
+              (click)="currentStep.set('shipping')"
+              class="flex-1 bg-slate-600 hover:bg-slate-700 text-white py-3 rounded-lg font-bold transition"
+            >
+              Back
+            </button>
+            <button
+              (click)="processPayment()"
+              [disabled]="!isPaymentValid() || isProcessing()"
+              class="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold transition disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              @if (isProcessing()) {
+                Processing...
+              } @else {
+                Place Order
+              }
+            </button>
+          </div>
+        </div>
+      }
+
+      <!-- STEP 3: CONFIRMATION -->
+      @if (currentStep() === 'confirmation') {
+        <div class="bg-white rounded-lg shadow-md p-8 text-center">
+          <div class="mb-6">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span class="text-4xl">✓</span>
+            </div>
+            <h2 class="text-3xl font-bold text-green-600 mb-2">Order Confirmed!</h2>
+            <p class="text-lg text-slate-600">Thank you for your purchase</p>
+          </div>
+
+          <div class="bg-slate-50 rounded-lg p-6 mb-6">
+            <p class="text-sm text-slate-600 mb-1">Order Number</p>
+            <p class="text-2xl font-bold text-slate-900 font-mono">{{ orderNumber() }}</p>
+          </div>
+
+          <div class="text-left space-y-3 mb-6 pb-6 border-b border-slate-200">
+            <div class="flex justify-between">
+              <span class="text-slate-700">Shipping Address:</span>
+              <span class="font-semibold text-slate-900">
+                {{ form().firstName }} {{ form().lastName }}, {{ form().city }}, {{ form().state }}
+              </span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-700">Shipping Method:</span>
+              <span class="font-semibold text-slate-900">
+                {{
+                  (shippingMethods.find(m => m.id === selectedShipping())?.name ||
+                    'Standard Shipping') +
+                    ' (' +
+                    (shippingMethods.find(m => m.id === selectedShipping())?.days ||
+                      '5-7') +
+                    ' days)'
+                }}
+              </span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-700">Card Ending In:</span>
+              <span class="font-semibold text-slate-900">{{ form().cardNumber.slice(-4) }}</span>
+            </div>
+          </div>
+
+          <div class="text-left space-y-2 mb-8">
+            <div class="flex justify-between text-slate-700">
+              <span>Subtotal:</span>
+              <span class="font-semibold">${{ cartService.cartTotal().toFixed(2) }}</span>
+            </div>
+            <div class="flex justify-between text-slate-700">
+              <span>Tax (10%):</span>
+              <span class="font-semibold">${{ getTax().toFixed(2) }}</span>
+            </div>
+            <div class="flex justify-between text-slate-700">
+              <span>Shipping:</span>
+              <span class="font-semibold">${{ getShippingCost().toFixed(2) }}</span>
+            </div>
+            <div class="flex justify-between text-xl font-bold text-slate-900 pt-2 border-t border-slate-200">
+              <span>Total:</span>
+              <span>${{ getTotal().toFixed(2) }}</span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-sm text-slate-600">
+              A confirmation email has been sent to <span class="font-semibold">{{ form().email }}</span>
+            </p>
+            <a
+              routerLink="/"
+              class="inline-block w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-bold transition"
+            >
+              Continue Shopping
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Order Summary Sidebar -->
+    <div class="lg:col-span-1">
+      <div class="bg-white rounded-lg shadow-md p-6 sticky top-20">
+        <h3 class="text-2xl font-bold text-slate-900 mb-6">Order Summary</h3>
+
+        <div class="space-y-4 mb-6 max-h-64 overflow-y-auto">
+          @for (item of cartService.items(); track item.product.id) {
+            <div class="flex gap-3 py-3 border-b border-slate-200">
+              <img
+                [src]="item.product.image"
+                [alt]="item.product.name"
+                class="w-16 h-16 object-cover rounded-lg"
+              />
+              <div class="flex-1">
+                <p class="font-semibold text-slate-900 text-sm line-clamp-2">
+                  {{ item.product.name }}
+                </p>
+                <p class="text-xs text-slate-600">Qty: {{ item.quantity }}</p>
+                <p class="font-bold text-slate-900">
+                  ${{ (item.product.price * item.quantity).toFixed(2) }}
+                </p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="space-y-4 py-4 border-t border-slate-200">
+          <div class="flex justify-between text-slate-700">
+            <span>Subtotal</span>
+            <span>${{ cartService.cartTotal().toFixed(2) }}</span>
+          </div>
+
+          <div class="flex justify-between text-slate-700">
+            <span>Tax (10%)</span>
+            <span>${{ getTax().toFixed(2) }}</span>
+          </div>
+
+          <div class="flex justify-between text-slate-700">
+            <span>Shipping</span>
+            <span>${{ getShippingCost().toFixed(2) }}</span>
+          </div>
+
+          <div class="border-t border-slate-200 pt-4 flex justify-between text-xl font-bold text-slate-900">
+            <span>Total</span>
+            <span>${{ getTotal().toFixed(2) }}</span>
+          </div>
+        </div>
+
+        @if (currentStep() !== 'confirmation') {
+          <button
+            (click)="backToCart()"
+            class="w-full mt-4 text-blue-600 hover:text-blue-700 font-medium py-2 transition"
+          >
+            Edit Cart
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>

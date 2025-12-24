@@ -1,0 +1,148 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Back Button -->
+  <a
+    routerLink="/"
+    class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6 font-medium"
+  >
+    ← Back to Shop
+  </a>
+
+  <h1 class="text-4xl font-bold text-slate-900 mb-8">Shopping Cart</h1>
+
+  @if (!cartService.isEmpty()) {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Cart Items -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+          @for (item of cartService.items(); track item.product.id) {
+            <div class="p-6 border-b border-slate-200 last:border-b-0 flex gap-6">
+              <!-- Product Image -->
+              <img
+                [src]="item.product.image"
+                [alt]="item.product.name"
+                class="w-24 h-24 object-cover rounded-lg"
+              />
+
+              <!-- Product Details -->
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-slate-900">
+                  {{ item.product.name }}
+                </h3>
+                <p class="text-slate-600 text-sm mt-1">{{ item.product.brand }}</p>
+                <p class="text-2xl font-bold text-slate-900 mt-2">${{ item.product.price }}</p>
+              </div>
+
+              <!-- Quantity and Actions -->
+              <div class="flex flex-col items-end gap-4">
+                <!-- Quantity Selector -->
+                <div class="flex items-center gap-2 bg-slate-100 rounded-lg p-2">
+                  <button
+                    (click)="updateQuantity(item.product.id, item.quantity - 1)"
+                    class="text-slate-600 hover:text-slate-900 font-bold px-2"
+                  >
+                    −
+                  </button>
+                  <span class="font-semibold text-slate-900 min-w-8 text-center">
+                    {{ item.quantity }}
+                  </span>
+                  <button
+                    (click)="updateQuantity(item.product.id, item.quantity + 1)"
+                    class="text-slate-600 hover:text-slate-900 font-bold px-2"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <!-- Subtotal -->
+                <div class="text-right">
+                  <p class="text-sm text-slate-600">Subtotal</p>
+                  <p class="text-2xl font-bold text-slate-900">
+                    ${{ item.product.price * item.quantity }}
+                  </p>
+                </div>
+
+                <!-- Remove Button -->
+                <button
+                  (click)="removeFromCart(item.product.id)"
+                  class="text-red-600 hover:text-red-700 font-medium text-sm"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Clear Cart -->
+        <button
+          (click)="clearCart()"
+          class="mt-4 text-red-600 hover:text-red-700 font-medium"
+        >
+          Clear Cart
+        </button>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-lg shadow-md p-6 sticky top-20">
+          <h2 class="text-2xl font-bold text-slate-900 mb-6">Order Summary</h2>
+
+          <div class="space-y-4 mb-6">
+            <!-- Subtotal -->
+            <div class="flex justify-between text-slate-700">
+              <span>Subtotal</span>
+              <span>${{ cartService.cartTotal().toFixed(2) }}</span>
+            </div>
+
+            <!-- Tax -->
+            <div class="flex justify-between text-slate-700">
+              <span>Tax (10%)</span>
+              <span>${{ getTax().toFixed(2) }}</span>
+            </div>
+
+            <!-- Shipping (Free) -->
+            <div class="flex justify-between text-slate-700">
+              <span>Shipping</span>
+              <span class="text-green-600 font-semibold">Free</span>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-slate-200 my-4"></div>
+
+            <!-- Total -->
+            <div class="flex justify-between text-xl font-bold text-slate-900">
+              <span>Total</span>
+              <span>${{ getTotal().toFixed(2) }}</span>
+            </div>
+          </div>
+
+          <!-- Checkout Button -->
+          <a
+            routerLink="/checkout"
+            class="block text-center w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold transition"
+          >
+            Proceed to Checkout
+          </a>
+
+          <!-- Continue Shopping -->
+          <a
+            routerLink="/"
+            class="block text-center mt-3 text-blue-600 hover:text-blue-700 font-medium"
+          >
+            Continue Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="bg-white rounded-lg shadow-md p-12 text-center">
+      <p class="text-2xl text-slate-600 mb-6">Your cart is empty</p>
+      <a
+        routerLink="/"
+        class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition font-medium"
+      >
+        Continue Shopping
+      </a>
+    </div>
+  }
+</div>

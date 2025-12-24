@@ -1,0 +1,118 @@
+@if (product(); as prod) {
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Back Button -->
+    <a
+      routerLink="/"
+      class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-6 font-medium"
+    >
+      ← Back to Shop
+    </a>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Product Image -->
+      <div class="flex items-center justify-center bg-slate-100 rounded-lg overflow-hidden h-96">
+        <img
+          [src]="prod.image"
+          [alt]="prod.name"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Product Information -->
+      <div>
+        <!-- Breadcrumb -->
+        <div class="text-sm text-slate-600 mb-2">
+          <span class="capitalize text-blue-600 font-semibold">{{ prod.category }}</span>
+          <span class="mx-2">•</span>
+          <span>{{ prod.brand }}</span>
+        </div>
+
+        <!-- Title -->
+        <h1 class="text-4xl font-bold text-slate-900 mb-4">{{ prod.name }}</h1>
+
+        <!-- Rating -->
+        <div class="flex items-center gap-4 mb-6">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl text-yellow-500">★</span>
+            <span class="text-xl font-bold text-slate-900">{{ prod.rating }}</span>
+            <span class="text-slate-600">({{ prod.reviews }} customer reviews)</span>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="text-5xl font-bold text-slate-900 mb-6">${{ prod.price }}</div>
+
+        <!-- Stock Status -->
+        <div class="mb-6">
+          @if (prod.inStock) {
+            <span class="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-lg font-semibold">
+              ✓ In Stock
+            </span>
+          } @else {
+            <span class="inline-block bg-red-100 text-red-800 px-4 py-2 rounded-lg font-semibold">
+              Out of Stock
+            </span>
+          }
+        </div>
+
+        <!-- Quantity Selector -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Quantity</label>
+          <div class="flex items-center gap-3">
+            <button
+              (click)="decrementQuantity()"
+              class="bg-slate-200 hover:bg-slate-300 text-slate-900 px-4 py-2 rounded-lg font-bold transition"
+            >
+              −
+            </button>
+            <span class="text-xl font-bold text-slate-900 min-w-8 text-center">
+              {{ quantity() }}
+            </span>
+            <button
+              (click)="incrementQuantity()"
+              class="bg-slate-200 hover:bg-slate-300 text-slate-900 px-4 py-2 rounded-lg font-bold transition"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <!-- Add to Cart Button -->
+        <button
+          (click)="addToCart()"
+          [disabled]="!prod.inStock"
+          class="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-lg font-bold text-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          @if (isAdded()) {
+            ✓ Added to Cart
+          } @else {
+            Add to Cart
+          }
+        </button>
+
+        <!-- Description -->
+        <div class="mt-8 pt-8 border-t border-slate-300">
+          <h2 class="text-2xl font-bold text-slate-900 mb-4">Product Specifications</h2>
+          <div class="space-y-3">
+            @for (spec of specs(); track spec.key) {
+              <div class="flex justify-between items-center py-2 border-b border-slate-200">
+                <span class="font-semibold text-slate-700 capitalize">{{ spec.key }}</span>
+                <span class="text-slate-900">{{ spec.value }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+    <p class="text-xl text-slate-600">Product not found</p>
+    <a
+      routerLink="/"
+      class="inline-block mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
+    >
+      Back to Shop
+    </a>
+  </div>
+}
